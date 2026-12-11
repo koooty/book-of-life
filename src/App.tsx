@@ -2,7 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db/database'
 import CharacterCreation from './pages/CharacterCreation'
 import { avatarOptions } from './game/avatars'
-
+import Ability from './pages/Ability'
+import type { RecordType } from './types/record'
 import { useState } from 'react'
 import {
   BookOpen, UserRound, Swords, LibraryBig,
@@ -36,7 +37,20 @@ function App() {
   const [started, setStarted] = useState(false)
   const [page, setPage] = useState<Page>('home')
   const [editingProfile, setEditingProfile] = useState(false)
+  const [abilityTab, setAbilityTab] =
+    useState<RecordType>('skill')
 
+  const skillCount = useLiveQuery(
+    () => db.records.where('type').equals('skill').count(),
+    [],
+    0
+  )
+
+  const achievementCount = useLiveQuery(
+    () => db.records.where('type').equals('achievement').count(),
+    [],
+    0
+  )
   const profile = useLiveQuery(
     async () => {
       return (await db.profiles.get('player')) ?? null
@@ -148,16 +162,27 @@ function App() {
             </div>
 
             <div className="stats-grid">
-              <button className="stat-card"
-                onClick={() => setPage('ability')}>
+              <button
+                className="stat-card"
+                onClick={() => {
+                  setAbilityTab('achievement')
+                  setPage('ability')
+                }}
+              >
                 <Trophy />
-                <strong>0</strong>
+                <strong>{achievementCount}</strong>
                 <span>功績</span>
               </button>
-              <button className="stat-card"
-                onClick={() => setPage('ability')}>
+
+              <button
+                className="stat-card"
+                onClick={() => {
+                  setAbilityTab('skill')
+                  setPage('ability')
+                }}
+              >
                 <Swords />
-                <strong>0</strong>
+                <strong>{skillCount}</strong>
                 <span>スキル</span>
               </button>
               <button className="stat-card"
@@ -184,22 +209,7 @@ function App() {
         )}
 
         {page === 'ability' && (
-          <section className="book-page">
-            <p className="chapter">CHAPTER I</p>
-            <h1>能力と功績</h1>
-            <p className="subtitle">これまでに身につけた力</p>
-            <div className="book-divider">◇</div>
-            <div className="paper-card">
-              <Swords />
-              <h2>習得スキル</h2>
-              <p>まだスキルは登録されていません。</p>
-            </div>
-            <div className="paper-card">
-              <Trophy />
-              <h2>これまでの功績</h2>
-              <p>あなたが成し遂げたことを残そう。</p>
-            </div>
-          </section>
+          <Ability initialTab={abilityTab} />
         )}
 
         {page === 'collection' && (

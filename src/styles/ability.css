@@ -1,0 +1,334 @@
+
+/* 能力・功績 */
+
+.ability-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  border: 1px solid #b39a70;
+  border-radius: 8px;
+  background: #aa8b5720;
+}
+
+.ability-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 5px;
+  padding: 13px 6px;
+  background: transparent;
+  color: #806447;
+  font-weight: bold;
+}
+
+.ability-tabs button.selected {
+  background: #705234;
+  color: #fff0ce;
+  box-shadow: 0 2px 5px #5b3c2820;
+}
+
+.ability-tabs button span {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: #aa8b5730;
+}
+
+.ability-toolbar {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.record-search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #b39a70;
+  border-radius: 6px;
+  background: #fff8e38c;
+}
+
+.record-search svg {
+  flex-shrink: 0;
+}
+
+.record-search input {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #60452d;
+  padding: 12px 0;
+  font-size: 16px;
+}
+
+.record-search:focus-within {
+  border-color: #705234;
+}
+
+.ink-button {
+  background: #705234;
+  color: #fff0ce;
+  border: 1px solid #60452d;
+  border-radius: 6px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.ink-button:disabled,
+.record-icon-button:disabled,
+.ability-tabs button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* 登録フォーム */
+
+.record-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid #9e8052;
+  border-radius: 8px;
+  background: #fff7e0c9;
+  box-shadow: 0 4px 12px #60452d18;
+}
+
+.record-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.record-form-header h2 {
+  font-size: 19px;
+  font-family: "Yu Mincho", serif;
+}
+
+.record-form label {
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.record-form input,
+.record-form textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  color: #60452d;
+  background: #fffcf2;
+  border: 1px solid #baa47e;
+  border-radius: 5px;
+}
+
+.record-form input:focus,
+.record-form textarea:focus {
+  outline: 1px solid #94754e;
+  border-color: #94754e;
+}
+
+.record-form textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.skill-level-selector {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.skill-level-selector button {
+  background: #eee0bf;
+  border: 1px solid #b39a70;
+  color: #60452d;
+  border-radius: 6px;
+  padding: 12px 4px;
+}
+
+.skill-level-selector button.selected {
+  background: #705234;
+  color: #fff0ce;
+  font-weight: bold;
+}
+
+.level-description {
+  font-size: 12px;
+  text-align: center;
+  color: #94754e;
+}
+
+.save-record {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.record-error {
+  font-size: 13px;
+  color: #a33b2d;
+}
+
+/* 登録済みカード */
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.life-record-card {
+  padding: 16px;
+  background: #fff8e379;
+  border: 1px solid #b39a70;
+  border-radius: 7px;
+  box-shadow: 2px 3px 7px #60452d12;
+}
+
+.life-record-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.record-emblem {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b39a70;
+  border-radius: 6px;
+  background: #c1a67733;
+  color: #806039;
+}
+
+.record-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-name h2 {
+  font-size: 17px;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.record-category {
+  font-size: 10px;
+  color: #94754e;
+  overflow-wrap: anywhere;
+}
+
+.record-icon-button {
+  border: none;
+  border-radius: 4px;
+  padding: 8px;
+  background: transparent;
+  color: #94754e;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.record-icon-button:hover {
+  background: #aa8b5722;
+}
+
+.record-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.record-stars {
+  color: #ab8137;
+  display: flex;
+  gap: 3px;
+}
+
+.record-rating span {
+  font-size: 11px;
+  color: #806447;
+}
+
+.record-date {
+  font-size: 11px;
+  color: #94754e;
+  margin-top: 10px;
+}
+
+.record-description {
+  border-top: 1px solid #b39a7055;
+  padding-top: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録時 */
+
+.empty-record-card {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px dashed #b39a70;
+  border-radius: 8px;
+  color: #806447;
+}
+
+.empty-record-card h2 {
+  font-size: 17px;
+  margin: 16px 0 10px;
+}
+
+.empty-record-card p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.empty-record-card button {
+  margin-top: 20px;
+}
+
+.record-empty,
+.ability-footer {
+  text-align: center;
+  font-size: 11px;
+  color: #94754e;
+  margin: 28px 0 10px;
+  line-height: 1.8;
+}
+
+@media (max-width: 380px) {
+  .life-record-card {
+    padding: 12px;
+  }
+
+  .life-record-header {
+    gap: 5px;
+  }
+
+  .record-icon-button {
+    padding: 5px;
+  }
+}
