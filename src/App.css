@@ -509,3 +509,16 @@
     height: 290px;
   }
 }
+.player-job {
+  font-size: 13px;
+  color: #b6c1d1;
+  margin: 6px 0;
+}
+
+.player-info h1 {
+  overflow-wrap: anywhere;
+}
+
+.player-avatar {
+  cursor: pointer;
+}

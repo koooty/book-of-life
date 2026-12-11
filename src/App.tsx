@@ -1,3 +1,7 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { db } from './db/database'
+import CharacterCreation from './pages/CharacterCreation'
+import { avatarOptions } from './game/avatars'
 
 import { useState } from 'react'
 import {
@@ -31,7 +35,23 @@ const collections = [
 function App() {
   const [started, setStarted] = useState(false)
   const [page, setPage] = useState<Page>('home')
+  const [editingProfile, setEditingProfile] = useState(false)
 
+  const profile = useLiveQuery(
+    async () => {
+      return (await db.profiles.get('player')) ?? null
+    },
+    []
+  )
+
+  if (profile === undefined) {
+    return (
+      <div className="title-screen">
+        <BookOpen size={60} />
+        <p>人生の書を読み込んでいます...</p>
+      </div>
+    )
+  }
   if (!started) {
     return (
       <div className="title-screen">
@@ -45,13 +65,28 @@ function App() {
         </p>
         <button className="gold-button"
           onClick={() => setStarted(true)}>
-          冒険をはじめる
+          {profile ? '冒険をつづける' : '冒険をはじめる'}
         </button>
         <p className="version">VERSION 0.1.0</p>
       </div>
     )
   }
-
+  if (!profile || editingProfile) {
+    return (
+      <CharacterCreation
+        profile={profile ?? undefined}
+        onComplete={() => {
+          setEditingProfile(false)
+          setPage('home')
+        }}
+        onCancel={
+          profile
+            ? () => setEditingProfile(false)
+            : undefined
+        }
+      />
+    )
+  }  
   return (
     <div className={`app ${page === 'home' ? 'dark-world' : 'book-world'}`}>
       <header className="header">
@@ -73,7 +108,12 @@ function App() {
             <div className="player-info">
               <p className="eyebrow">ADVENTURER</p>
               <p className="player-title">はじまりの冒険者</p>
-              <h1>PLAYER</h1>
+              <h1>{profile.name}</h1>
+
+              {profile.job && (
+                <p className="player-job">{profile.job}</p>
+              )}
+
               <p className="player-level">Lv. 1</p>
             </div>
 
@@ -89,6 +129,10 @@ function App() {
                 className="player-avatar"
                 src={`${import.meta.env.BASE_URL}avatars/adventurer.svg`}
                 alt="主人公のアバター"
+                style={{
+                  filter: avatarOptions[profile.avatar]?.filter ?? 'none'
+                }}
+                onClick={() => setEditingProfile(true)}
               />
             </div>
 
@@ -212,6 +256,21 @@ function App() {
               <h2>人生の書</h2>
               <p>Version 0.1.0</p>
               <p>現在開発中です。</p>
+            </div>
+            <div className="paper-card">
+              <UserRound size={26} />
+              <h2>主人公プロフィール</h2>
+              <p>名前：{profile.name}</p>
+              <p>職業：{profile.job || '未設定'}</p>
+              <p>{profile.bio || '自己紹介は未設定です。'}</p>
+
+              <button
+                className="paper-button"
+                style={{ marginTop: '16px' }}
+                onClick={() => setEditingProfile(true)}
+              >
+                プロフィール・外見を変更
+              </button>
             </div>
             <button className="paper-button"
               onClick={() => {
