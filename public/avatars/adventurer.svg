@@ -1,0 +1,58 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 80 112"
+     shape-rendering="crispEdges">
+
+  <!-- Cape -->
+  <path d="M19 48H61V60H65V96H15V60H19Z"
+        fill="#293c60"/>
+
+  <!-- Hair -->
+  <path d="M22 7H54V11H63V19H67V39H60V46H20V39H13V19H22Z"
+        fill="#382b25"/>
+  <path d="M24 11H51V15H60V25H50V20H38V29H24V35H19V19H24Z"
+        fill="#785438"/>
+
+  <!-- Face -->
+  <path d="M25 29H55V35H60V43H53V49H31V43H21V35H25Z"
+        fill="#ebc49e"/>
+  <path d="M26 37H32V41H26ZM48 37H54V41H48Z"
+        fill="#272b35"/>
+  <path d="M36 44H44V46H36Z"
+        fill="#a66d56"/>
+
+  <!-- Neck -->
+  <rect x="32" y="48" width="16" height="7"
+        fill="#c99572"/>
+
+  <!-- Clothes -->
+  <path d="M21 54H59V60H67V84H55V78H25V84H13V60H21Z"
+        fill="#365b8a"/>
+  <path d="M26 55H34V65H26ZM46 55H54V65H46Z"
+        fill="#c9a36a"/>
+  <rect x="34" y="55" width="12" height="23"
+        fill="#527fb1"/>
+
+  <!-- Hands -->
+  <rect x="13" y="73" width="11" height="12"
+        fill="#ebc49e"/>
+  <rect x="56" y="73" width="11" height="12"
+        fill="#ebc49e"/>
+
+  <!-- Belt -->
+  <rect x="25" y="78" width="30" height="7"
+        fill="#75513b"/>
+  <rect x="36" y="78" width="9" height="7"
+        fill="#d8b779"/>
+
+  <!-- Trousers -->
+  <path d="M26 85H54V101H44V94H36V101H26Z"
+        fill="#637085"/>
+
+  <!-- Boots -->
+  <path d="M26 100H36V111H20V106H26Z"
+        fill="#43362c"/>
+  <path d="M44 100H54V106H60V111H44Z"
+        fill="#43362c"/>
+
+</svg>
