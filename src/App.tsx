@@ -1,3 +1,4 @@
+import Collection from './pages/Collection'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db/database'
 import CharacterCreation from './pages/CharacterCreation'
@@ -7,8 +8,7 @@ import type { RecordType } from './types/record'
 import { useState } from 'react'
 import {
   BookOpen, UserRound, Swords, LibraryBig,
-  Flag, Trophy, Settings, Plus, CookingPot,
-  Film, Map, Gamepad2, Music, Sparkles, Utensils
+  Flag, Trophy, Settings, Plus
 } from 'lucide-react'
 import './App.css'
 
@@ -22,16 +22,6 @@ const menus = [
   { id: 'journal', name: '記録', icon: BookOpen },
 ] as const
 
-const collections = [
-  { name: '料理', icon: CookingPot },
-  { name: '映画', icon: Film },
-  { name: '読書', icon: BookOpen },
-  { name: '旅行', icon: Map },
-  { name: 'ゲーム', icon: Gamepad2 },
-  { name: '音楽', icon: Music },
-  { name: 'グルメ', icon: Utensils },
-  { name: '初体験', icon: Sparkles },
-]
 
 function App() {
   const [started, setStarted] = useState(false)
@@ -48,6 +38,11 @@ function App() {
 
   const achievementCount = useLiveQuery(
     () => db.records.where('type').equals('achievement').count(),
+    [],
+    0
+  )
+  const collectionCount = useLiveQuery(
+    () => db.collectionItems.count(),
     [],
     0
   )
@@ -188,7 +183,7 @@ function App() {
               <button className="stat-card"
                 onClick={() => setPage('collection')}>
                 <LibraryBig />
-                <strong>0</strong>
+                <strong>{collectionCount}</strong>
                 <span>図鑑</span>
               </button>
             </div>
@@ -213,21 +208,7 @@ function App() {
         )}
 
         {page === 'collection' && (
-          <section className="book-page">
-            <p className="chapter">CHAPTER II</p>
-            <h1>人生図鑑</h1>
-            <p className="subtitle">あなたの人生を彩る経験たち</p>
-            <div className="book-divider">◇</div>
-            <div className="collection-grid">
-              {collections.map(({ name, icon: Icon }) => (
-                <div className="collection-card" key={name}>
-                  <Icon size={30} strokeWidth={1.5} />
-                  <h3>{name}図鑑</h3>
-                  <span>0 件</span>
-                </div>
-              ))}
-            </div>
-          </section>
+          <Collection />
         )}
 
         {page === 'quest' && (

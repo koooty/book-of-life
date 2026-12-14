@@ -1,0 +1,58 @@
+export const defaultCollections = [
+  {
+    id: 'cooking',
+    name: '料理',
+    description: '自分の手で作り上げた料理たち',
+    icon: 'cooking',
+    color: '#b87546',
+  },
+  {
+    id: 'movie',
+    name: '映画',
+    description: '心に残った物語と映像',
+    icon: 'film',
+    color: '#8b668f',
+  },
+  {
+    id: 'reading',
+    name: '読書',
+    description: '本を通じて出会った世界',
+    icon: 'book',
+    color: '#68836c',
+  },
+  {
+    id: 'travel',
+    name: '旅行',
+    description: '自分の足で訪れた場所',
+    icon: 'map',
+    color: '#648b9e',
+  },
+  {
+    id: 'game',
+    name: 'ゲーム',
+    description: '数々の世界を冒険した記録',
+    icon: 'game',
+    color: '#7967a3',
+  },
+  {
+    id: 'music',
+    name: '音楽',
+    description: '人生を彩ってきた音楽',
+    icon: 'music',
+    color: '#b66b83',
+  },
+  {
+    id: 'food',
+    name: 'グルメ',
+    description: '味わってきた食の思い出',
+    icon: 'food',
+    color: '#ad914b',
+  },
+  {
+    id: 'first-experience',
+    name: '初体験',
+    description: '新しい世界へ踏み出した瞬間',
+    icon: 'sparkles',
+    color: '#548e87',
+  },
+]
